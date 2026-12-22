@@ -1,13 +1,12 @@
-'''
-import py_compile
-py_compile.compile("firstprogram.py")
-py_compile.compile("hello.py")
-py_compile.compile("world.py")
+import importlib.util
 
-print("compilation completed!")
-'''
-import py_compile
-py_compile.compile("firstprogram.py",cfile="compiled/firstprogram.pyc")
-py_compile.compile("hello.py",cfile="compiled/hello.pyc")
-py_compile.compile("world.py",cfile="compiled/world.pyc")
+path = r"C:\jagadeesh\Projects\Python\SourceCodeTesting\sourceCodebinary1\compiled\firstprogram.pyc"
 
+spec = importlib.util.spec_from_file_location(
+    "firstprogram",
+    path
+)
+
+module = importlib.util.module_from_spec(spec)
+
+spec.loader.exec_module(module)
